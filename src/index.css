@@ -10,8 +10,20 @@
     --accent-lime: #b4f000;
     --accent-sky: #00c2ff;
     --accent-yellow: #ffd500;
-    --background: #fefefe;
+    --background: #faf9f8;
     --foreground: #1a1a1a;
+    --card: #ffffff;
+    --section: #f8fafc;
+    --section-sky: rgba(0, 194, 255, 0.06);
+    --section-coral: rgba(255, 90, 95, 0.06);
+    --section-cta: rgba(0, 194, 255, 0.09);
+    --background-gradient: linear-gradient(
+      135deg,
+      var(--background) 0%,
+      rgba(255, 90, 95, 0.04) 30%,
+      rgba(0, 194, 255, 0.05) 70%,
+      var(--background) 100%
+    );
   }
 
   * {
@@ -20,6 +32,8 @@
 
   body {
     font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-    @apply bg-[var(--background)] text-[var(--foreground)] antialiased;
+    background-color: var(--background);
+    background-image: var(--background-gradient);
+    @apply text-[var(--foreground)] antialiased;
   }
 }

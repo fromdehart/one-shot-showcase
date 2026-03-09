@@ -9,8 +9,8 @@ interface VideoModalProps {
 export function VideoModal({ projectName, embedCode, onClose }: VideoModalProps) {
   return (
     <Dialog open={true} onOpenChange={(open) => { if (!open) onClose(); }}>
-      <DialogContent className="max-w-3xl bg-gray-900 rounded-2xl p-6">
-        <DialogTitle className="text-white font-bold text-xl mb-4">{projectName}</DialogTitle>
+      <DialogContent className="max-w-3xl bg-white rounded-2xl p-6 border border-gray-200">
+        <DialogTitle className="text-gray-900 font-bold text-xl mb-4">{projectName}</DialogTitle>
         <div
           className="aspect-video w-full overflow-hidden rounded-lg [&_iframe]:w-full [&_iframe]:h-full"
           dangerouslySetInnerHTML={{ __html: embedCode }}
