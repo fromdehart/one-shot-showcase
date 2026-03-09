@@ -34,4 +34,13 @@ export default defineSchema({
   })
     .index("by_challengeId", ["challengeId"])
     .index("by_challenge_and_email", ["challengeId", "email"]),
+
+  projects: defineTable({
+    name: v.string(),
+    description: v.string(),
+    url: v.string(),
+    launchDate: v.string(),
+    thumbnailStorageId: v.id("_storage"),
+    videoEmbedCode: v.optional(v.string()),
+  }).index("by_launchDate", ["launchDate"]),
 });

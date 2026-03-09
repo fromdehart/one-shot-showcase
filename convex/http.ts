@@ -3,8 +3,15 @@
 import { httpRouter } from "convex/server";
 import { httpAction } from "./_generated/server";
 import { internal } from "./_generated/api";
+import { handler as ingestProject } from "./ingestProject";
 
 const http = httpRouter();
+
+http.route({
+  path: "/api/projects",
+  method: "POST",
+  handler: ingestProject,
+});
 
 http.route({
   path: "/telegram-webhook",
