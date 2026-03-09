@@ -1,5 +1,3 @@
-"use node";
-
 import { httpAction } from "./_generated/server";
 import { internal } from "./_generated/api";
 
@@ -91,7 +89,9 @@ export const handler = httpAction(async (ctx, request) => {
     // Decode image
     const imgData = await imgRes.json() as { image: string };
     const base64 = imgData.image;
-    const buffer = Buffer.from(base64, "base64");
+    const binary = atob(base64);
+    const buffer = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) buffer[i] = binary.charCodeAt(i);
 
     // Store image
     const thumbnailStorageId = await ctx.storage.store(

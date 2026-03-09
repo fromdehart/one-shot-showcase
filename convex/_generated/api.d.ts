@@ -14,8 +14,10 @@ import type {
   FunctionReference,
 } from "convex/server";
 import type * as http from "../http.js";
+import type * as ingestProject from "../ingestProject.js";
 import type * as leads from "../leads.js";
 import type * as openai from "../openai.js";
+import type * as projects from "../projects.js";
 import type * as resend from "../resend.js";
 import type * as telegram from "../telegram.js";
 import type * as telegramClient from "../telegramClient.js";
@@ -32,8 +34,10 @@ import type * as votes from "../votes.js";
  */
 declare const fullApi: ApiFromModules<{
   http: typeof http;
+  ingestProject: typeof ingestProject;
   leads: typeof leads;
   openai: typeof openai;
+  projects: typeof projects;
   resend: typeof resend;
   telegram: typeof telegram;
   telegramClient: typeof telegramClient;
